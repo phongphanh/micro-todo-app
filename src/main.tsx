@@ -6,9 +6,13 @@ import { toast } from "sonner"
 
 import {
   IntegrationContextProvider,
+  isHostRenderedNavigation,
   logIntegrationContext,
 } from "@/integration-context"
-import type { ShellIntegrationContext } from "@/integration-context"
+import type {
+  MiniAppNavItem,
+  ShellIntegrationContext,
+} from "@/integration-context"
 import { getRouter } from "@/router"
 import "@/styles.css"
 
@@ -32,6 +36,17 @@ declare global {
 
 const STANDALONE_BASENAME = "/"
 const QIANKUN_BASENAME = "/apps/todo"
+const TODO_APP_CODE = "todo"
+const TODO_NAV_ITEMS: MiniAppNavItem[] = [
+  { key: "todo-dashboard", label: "Dashboard", path: "/apps/todo", icon: "D" },
+  { key: "todo-tasks", label: "Tasks", path: "/apps/todo/tasks", icon: "T" },
+  {
+    key: "todo-weather",
+    label: "Weather",
+    path: "/apps/todo/weather",
+    icon: "W",
+  },
+]
 
 let reactRoot: Root | null = null
 
@@ -48,17 +63,20 @@ function getRootElement(container?: Element | DocumentFragment) {
 }
 
 function renderApp(props: QiankunMountProps = {}) {
-  const isQiankun = window.__POWERED_BY_QIANKUN__
   const rootElement = getRootElement(props.container)
-  const basename = isQiankun ? QIANKUN_BASENAME : STANDALONE_BASENAME
-  const router = getRouter(basename)
   const integrationContext: ShellIntegrationContext = {
     appCode: props.appCode,
+    layoutContext: props.layoutContext,
+    shellBridge: props.shellBridge,
     userContext: props.userContext,
     token: props.token,
     correlationId: props.correlationId,
     returnUrl: props.returnUrl,
   }
+  const basename = isHostRenderedNavigation(integrationContext)
+    ? QIANKUN_BASENAME
+    : STANDALONE_BASENAME
+  const router = getRouter(basename)
 
   logIntegrationContext(integrationContext)
 
@@ -78,10 +96,12 @@ export async function bootstrap() {
 }
 
 export async function mount(props: QiankunMountProps = {}) {
+  props.shellBridge?.setNavItems(TODO_APP_CODE, TODO_NAV_ITEMS)
   renderApp(props)
 }
 
-export async function unmount(_props: QiankunMountProps = {}) {
+export async function unmount(props: QiankunMountProps = {}) {
+  props.shellBridge?.clearNavItems(TODO_APP_CODE)
   toast.dismiss()
   reactRoot?.unmount()
   reactRoot = null

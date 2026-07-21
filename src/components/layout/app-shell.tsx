@@ -1,17 +1,30 @@
 import { AppHeader } from "@/components/layout/app-header"
 import { AppSidebar } from "@/components/layout/app-sidebar"
-import { useIntegrationContext } from "@/integration-context"
+import {
+  isHostRenderedNavigation,
+  useIntegrationContext,
+} from "@/integration-context"
 
 export function AppShell({ children }: { children: React.ReactNode }) {
-  const { correlationId, userContext } = useIntegrationContext()
+  const integrationContext = useIntegrationContext()
+  const { correlationId, userContext } = integrationContext
+  const shellOwnsNavigation = isHostRenderedNavigation(integrationContext)
 
   return (
     <div className="min-h-svh bg-background">
-      <AppHeader />
-      <div className="lg:grid lg:grid-cols-[16rem_1fr] xl:grid-cols-[18rem_1fr]">
-        <div className="sticky top-0 hidden h-svh border-r bg-sidebar lg:block">
-          <AppSidebar />
-        </div>
+      {shellOwnsNavigation ? null : <AppHeader />}
+      <div
+        className={
+          shellOwnsNavigation
+            ? "min-h-svh"
+            : "lg:grid lg:grid-cols-[16rem_1fr] xl:grid-cols-[18rem_1fr]"
+        }
+      >
+        {shellOwnsNavigation ? null : (
+          <div className="sticky top-0 hidden h-svh border-r bg-sidebar lg:block">
+            <AppSidebar />
+          </div>
+        )}
         <main className="min-w-0 p-4 md:p-6">
           <ShellDebugContext
             correlationId={correlationId}
