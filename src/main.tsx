@@ -19,6 +19,14 @@ type QiankunMountProps = ShellIntegrationContext & {
 declare global {
   interface Window {
     __POWERED_BY_QIANKUN__?: boolean
+    bootstrap?: (props?: QiankunMountProps) => Promise<void>
+    mount?: (props?: QiankunMountProps) => Promise<void>
+    unmount?: (props?: QiankunMountProps) => Promise<void>
+    todoApp?: {
+      bootstrap: (props?: QiankunMountProps) => Promise<void>
+      mount: (props?: QiankunMountProps) => Promise<void>
+      unmount: (props?: QiankunMountProps) => Promise<void>
+    }
   }
 }
 
@@ -69,15 +77,24 @@ export async function bootstrap() {
   console.info("[Todo Manager] bootstrap")
 }
 
-export async function mount(props: QiankunMountProps) {
+export async function mount(props: QiankunMountProps = {}) {
   renderApp(props)
 }
 
-export async function unmount(_props: QiankunMountProps) {
+export async function unmount(_props: QiankunMountProps = {}) {
   toast.dismiss()
   reactRoot?.unmount()
   reactRoot = null
 }
+
+const qiankunLifeCycles = {
+  bootstrap,
+  mount,
+  unmount,
+}
+
+Object.assign(window, qiankunLifeCycles)
+window.todoApp = qiankunLifeCycles
 
 if (!window.__POWERED_BY_QIANKUN__) {
   renderApp()

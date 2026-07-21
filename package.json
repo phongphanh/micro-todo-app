@@ -7,7 +7,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "preview:pages": "pnpm build && pnpm dlx wrangler@latest pages dev dist",
-    "deploy:pages": "pnpm build && pnpm dlx wrangler@latest pages deploy dist --project-name todo-app",
+    "deploy:pages": "pnpm build && pnpm dlx wrangler@latest pages deploy dist --project-name micro-todo-app",
     "test": "vitest run",
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx}\"",

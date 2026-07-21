@@ -4,7 +4,7 @@ import viteReact from "@vitejs/plugin-react"
 import tailwindcss from "@tailwindcss/vite"
 
 const config = defineConfig({
-  base: "./",
+  base: "/",
   resolve: { tsconfigPaths: true },
   plugins: [devtools(), tailwindcss(), viteReact()],
 })
