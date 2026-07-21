@@ -1,6 +1,41 @@
-# TanStack Start + shadcn/ui
+# Todo Manager
 
-This is a template for a new TanStack Start project with React, TypeScript, and shadcn/ui.
+React, TypeScript, TanStack Router, Tailwind CSS, and shadcn/ui.
+
+## Development
+
+```bash
+pnpm install
+pnpm dev
+```
+
+## Cloudflare Pages Deployment
+
+This project is configured for Cloudflare Pages static hosting, not Cloudflare Workers.
+
+Cloudflare Pages settings:
+
+- Build command: `pnpm build`
+- Build output directory: `dist`
+- Framework preset: Vite
+
+The repository includes:
+
+- `wrangler.toml` with `pages_build_output_dir = "./dist"`
+- `public/_redirects` with an SPA fallback for TanStack Router routes
+- `deploy:pages` script for direct Wrangler Pages deploys
+
+Deploy from the CLI:
+
+```bash
+pnpm deploy:pages
+```
+
+Preview the Pages build locally:
+
+```bash
+pnpm preview:pages
+```
 
 ## Adding components
 
