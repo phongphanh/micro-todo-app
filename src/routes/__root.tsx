@@ -1,7 +1,15 @@
-import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router"
+import {
+  HeadContent,
+  Outlet,
+  Scripts,
+  createRootRoute,
+} from "@tanstack/react-router"
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools"
 import { TanStackDevtools } from "@tanstack/react-devtools"
 
+import { AppShell } from "@/components/layout/app-shell"
+import { Toaster } from "@/components/ui/sonner"
+import { TooltipProvider } from "@/components/ui/tooltip"
 import appCss from "../styles.css?url"
 
 export const Route = createRootRoute({
@@ -15,7 +23,7 @@ export const Route = createRootRoute({
         content: "width=device-width, initial-scale=1",
       },
       {
-        title: "TanStack Start Starter",
+        title: "Todo Manager",
       },
     ],
     links: [
@@ -31,8 +39,20 @@ export const Route = createRootRoute({
       <p>The requested page could not be found.</p>
     </main>
   ),
+  component: RootRoute,
   shellComponent: RootDocument,
 })
+
+function RootRoute() {
+  return (
+    <TooltipProvider>
+      <AppShell>
+        <Outlet />
+      </AppShell>
+      <Toaster />
+    </TooltipProvider>
+  )
+}
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
