@@ -1,9 +1,10 @@
 import { createRouter as createTanStackRouter } from "@tanstack/react-router"
 import { routeTree } from "./routeTree.gen"
 
-export function getRouter() {
+export function getRouter(basepath = "/") {
   const router = createTanStackRouter({
     routeTree,
+    basepath,
 
     scrollRestoration: true,
     defaultPreload: "intent",

@@ -50,12 +50,14 @@ export function useWeather() {
     setSelectedLocation(readStoredLocation())
   }, [])
 
-  const loadForecast = useCallback(async (location: WeatherLocation) => {
-    const controller = new AbortController()
+  const loadForecast = useCallback(async (
+    location: WeatherLocation,
+    signal?: AbortSignal
+  ) => {
     setIsLoadingForecast(true)
     setError(null)
     try {
-      const nextReport = await getForecast(location, controller.signal)
+      const nextReport = await getForecast(location, signal)
       setReport(nextReport)
       setSelectedLocation(location)
       storeLocation(location)
@@ -66,11 +68,12 @@ export function useWeather() {
     } finally {
       setIsLoadingForecast(false)
     }
-    return () => controller.abort()
   }, [])
 
   useEffect(() => {
-    void loadForecast(selectedLocation)
+    const controller = new AbortController()
+    void loadForecast(selectedLocation, controller.signal)
+    return () => controller.abort()
   }, [loadForecast, selectedLocation.id])
 
   useEffect(() => {
